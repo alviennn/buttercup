@@ -1,0 +1,34 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Buttercup Atelier",
+    "theme_version": "1.0.0",
+    "theme_author": "Buttercup Baby Store",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://www.buttercupbabystore.com/"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "range", "id": "logo_width", "min": 100, "max": 260, "step": 10, "unit": "px", "label": "Logo width", "default": 180 },
+      { "type": "color", "id": "color_brand", "label": "Butter", "default": "#F3D76F" },
+      { "type": "color", "id": "color_brand_dark", "label": "Plum", "default": "#462539" },
+      { "type": "color", "id": "color_accent", "label": "Sale accent", "default": "#B84A3C" },
+      { "type": "color", "id": "color_aqua", "label": "Sage", "default": "#D8DFD2" },
+      { "type": "color", "id": "color_mint", "label": "Butter light", "default": "#FBF2CE" },
+      { "type": "color", "id": "color_background", "label": "Warm white", "default": "#FFFDF9" },
+      { "type": "color", "id": "color_surface", "label": "Cream surface", "default": "#FAF8F3" },
+      { "type": "color", "id": "color_surface_soft", "label": "Product surface", "default": "#EBE7E1" },
+      { "type": "color", "id": "color_text", "label": "Ink", "default": "#261F23" },
+      { "type": "color", "id": "color_muted", "label": "Muted text", "default": "#71686D" },
+      { "type": "color", "id": "color_border", "label": "Borders", "default": "#DED9D4" }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "min": 1120, "max": 1600, "step": 40, "unit": "px", "label": "Maximum page width", "default": 1360 }
+    ]
+  }
+]

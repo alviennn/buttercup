@@ -1,0 +1,5 @@
+<section class="page-width search-page"><p class="eyebrow">Find what you need</p><h1>Search</h1>
+  <form class="search-form" action="{{ routes.search_url }}" method="get" role="search"><label class="visually-hidden" for="SearchInput">Search</label><input id="SearchInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products"><input type="hidden" name="type" value="product"><button class="button" type="submit">Search</button></form>
+  {% if search.performed %}<div class="section-header"><div><h2>{% if search.results_count > 0 %}Results for “{{ search.terms }}”{% else %}No results for “{{ search.terms }}”{% endif %}</h2><p>{{ search.results_count }} results</p></div></div>{% paginate search.results by 16 %}<div class="product-grid">{% for item in search.results %}{% if item.object_type == 'product' %}{% render 'card-product', product: item %}{% endif %}{% endfor %}</div>{% if paginate.pages > 1 %}<nav class="pagination">{{ paginate | default_pagination }}</nav>{% endif %}{% endpaginate %}{% endif %}
+</section>
+{% schema %}{"name":"Main search","settings":[]}{% endschema %}

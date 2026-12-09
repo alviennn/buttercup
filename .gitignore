@@ -1,0 +1,22 @@
+# Dependencies & build outputs
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+build/
+**/build/
+
+# Environment & local secrets
+.env
+.env.*
+!.env.example
+
+# Temporary & visual review artifacts
+tmp/
+.shopify/
+*.log
+.DS_Store
+Thumbs.db
+
+# Separate nested Shopify app scaffold (has its own .git)
+butterproject-app/

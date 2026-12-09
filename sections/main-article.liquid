@@ -1,0 +1,27 @@
+<article class="section page-width buttercup-article">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a> / <a href="{{ blog.url }}">{{ blog.title }}</a> / <span>{{ article.title }}</span>
+  </nav>
+  <header class="buttercup-article__header">
+    <p class="eyebrow">{{ article.published_at | date: '%B %d, %Y' }}{% if article.author != blank %} &middot; {{ article.author }}{% endif %}</p>
+    <h1>{{ article.title }}</h1>
+  </header>
+  {% if article.image %}
+    <div class="buttercup-article__media">
+      {{ article.image | image_url: width: 1400 | image_tag: loading: 'eager', alt: article.title }}
+    </div>
+  {% endif %}
+  <div class="buttercup-article__content rte">
+    {{ article.content }}
+  </div>
+  <div class="buttercup-article__footer">
+    <a class="button button--secondary" href="{{ blog.url }}">&larr; Back to {{ blog.title }}</a>
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article content",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,138 @@
+<footer class="site-footer">
+  <div class="page-width">
+    <div class="footer-grid footer-grid--rich">
+      <div class="footer-brand">
+        <a class="site-logo" href="{{ routes.root_url }}">{% if settings.logo %}{{ settings.logo | image_url: width: settings.logo_width | image_tag: width: settings.logo_width, alt: shop.name }}{% else %}<img src="{{ 'logo.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="150" height="74">{% endif %}</a>
+        <p class="footer-rich-subcopy" style="margin-top:14px">Pasadena’s curated destination for safe strollers, car seats, nursery furniture, and everyday baby essentials.</p>
+        <p class="footer-follow-title" style="margin-top:20px">Follow Us</p>
+        <div class="footer-socials footer-socials--brand">
+          <a href="https://www.facebook.com/buttercupbabystore" target="_blank" rel="noreferrer" aria-label="Facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/></svg>
+          </a>
+          {% if section.settings.use_reference_content or section.settings.instagram_url != blank %}
+            <a href="{{ section.settings.instagram_url | default: 'https://www.instagram.com/buttercupbabystore' }}" target="_blank" rel="noreferrer" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069Zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z"/></svg>
+            </a>
+          {% endif %}
+          {% if section.settings.use_reference_content or section.settings.pinterest_url != blank %}
+            <a href="{{ section.settings.pinterest_url | default: 'https://www.pinterest.com/buttercupbaby' }}" target="_blank" rel="noreferrer" aria-label="Pinterest">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.242 2.636 7.868 6.357 9.327-.088-.792-.167-2.008.035-2.874.182-.78 1.172-4.97 1.172-4.97s-.299-.6-.299-1.486c0-1.392.807-2.432 1.812-2.432.854 0 1.267.641 1.267 1.41 0 .859-.547 2.143-.829 3.334-.236.996.5 1.808 1.482 1.808 1.779 0 3.146-1.876 3.146-4.583 0-2.396-1.722-4.072-4.181-4.072-2.848 0-4.52 2.136-4.52 4.344 0 .86.331 1.783.745 2.284a.3.3 0 0 1 .069.288c-.076.315-.245.996-.278 1.135-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.967-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2Z"/></svg>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if section.settings.use_reference_content %}
+        <div class="footer-column"><h2>Explore</h2><ul class="footer-links"><li><a href="{{ routes.root_url }}">Home</a></li><li><a href="{{ routes.all_products_collection_url }}">Catalog</a></li><li><a href="/blogs/news">Blog</a></li><li><a href="/pages/about-us">About Us</a></li><li><a href="/pages/brand-list">Brand List</a></li><li><a href="/apps/giftregistry">Baby Registry</a></li><li><a href="{{ routes.collections_url }}/uppababy">UPPAbaby Style</a></li></ul></div>
+        <div class="footer-column"><h2>Categories</h2><ul class="footer-links"><li><a href="{{ routes.collections_url }}/car-seats">Car Seats</a></li><li><a href="{{ routes.collections_url }}/strollers">Strollers</a></li><li><a href="{{ routes.collections_url }}/gear">Gear</a></li><li><a href="{{ routes.collections_url }}/feeding">Feeding</a></li><li><a href="{{ routes.collections_url }}/bath-potty">Bath &amp; Potty</a></li><li><a href="{{ routes.collections_url }}/toys">Toys</a></li><li><a href="{{ routes.collections_url }}/clothing">Clothing</a></li><li><a href="{{ routes.collections_url }}/shoes">Shoes</a></li></ul></div>
+        <div class="footer-column"><h2>Top Brands</h2><ul class="footer-links"><li><a href="{{ routes.collections_url }}/uppababy">UPPAbaby</a></li><li><a href="{{ routes.collections_url }}/nuna">Nuna</a></li><li><a href="{{ routes.collections_url }}/cybex">Cybex</a></li><li><a href="{{ routes.collections_url }}/doona">Doona</a></li><li><a href="{{ routes.collections_url }}/bugaboo">Bugaboo</a></li><li><a href="{{ routes.collections_url }}/stokke">Stokke</a></li><li><a href="{{ routes.collections_url }}/maxi-cosi">Maxi-Cosi</a></li><li><a href="{{ routes.collections_url }}/veer">Veer</a></li></ul></div>
+      {% else %}{% for block in section.blocks %}
+        <div class="footer-column" {{ block.shopify_attributes }}><h2>{{ block.settings.heading }}</h2><ul class="footer-links">{% for link in block.settings.menu.links %}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{% endfor %}</ul></div>
+      {% endfor %}{% endif %}
+
+      <div class="footer-store-col" id="store-contact">
+        <h2>{{ section.settings.visit_heading | default: 'Our Store' }}</h2>
+        <p class="footer-store-name">Buttercup Baby Store &mdash; Pasadena</p>
+        <div class="footer-store rte">{{ section.settings.store_details }}</div>
+        {% assign store_phone = section.settings.store_number | strip_html | strip %}
+        {% if store_phone != blank %}<a class="footer-phone" href="tel:{{ store_phone | remove: '(' | remove: ')' | remove: ' ' | remove: '-' }}">{{ store_phone }}</a>{% endif %}
+        <div class="footer-map-wrap">
+          <iframe title="Buttercup Baby Store Pasadena Map" src="https://maps.google.com/maps?q=300+E+Colorado+Blvd+Suite+157+Pasadena+CA+91101&t=&z=15&ie=UTF8&iwloc=&output=embed" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <a class="footer-map-btn" href="https://www.google.com/maps/search/?api=1&query=Buttercup+Baby+Store+300+E+Colorado+Blvd+Suite+157+Pasadena+CA+91101" target="_blank" rel="noreferrer">Open Maps &#8599;</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom__links">
+        <span>&copy; {{ 'now' | date: '%Y' }} {% if section.settings.use_reference_content %}Buttercup Baby Store &middot; Pasadena, CA{% else %}{{ shop.name }}{% endif %}</span>
+        {% if shop.privacy_policy.url != blank %}<a href="{{ shop.privacy_policy.url }}">Privacy</a>{% endif %}
+        {% if shop.terms_of_service.url != blank %}<a href="{{ shop.terms_of_service.url }}">Terms</a>{% endif %}
+      </div>
+      <span>{{ cart.currency.iso_code }} {{ cart.currency.symbol }}</span>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_trust_bar",
+      "label": "Show footer trust bar",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "use_reference_content",
+      "label": "Use PRD reference footer content",
+      "default": true,
+      "info": "Turn off to use the Shopify menu blocks and custom links below."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Store description",
+      "default": "<p>Thoughtful essentials for your family’s next chapter.</p>"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "pinterest_url",
+      "label": "Pinterest URL"
+    },
+    {
+      "type": "url",
+      "id": "privacy_link",
+      "label": "Privacy link"
+    },
+    {
+      "type": "url",
+      "id": "terms_link",
+      "label": "Terms link"
+    },
+    {
+      "type": "text",
+      "id": "visit_heading",
+      "label": "Store heading",
+      "default": "Visit us"
+    },
+    {
+      "type": "richtext",
+      "id": "store_details",
+      "label": "Address and opening hours",
+      "default": "<p>300 E Colorado Blvd. Suite 157 Pasadena, CA 91101</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "store_number",
+      "label": "Phone number",
+      "default": "<p>(626) 796-0066</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Shop"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

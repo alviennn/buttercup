@@ -1,0 +1,47 @@
+<div class="floating-widgets" data-floating-widgets>
+  <button class="floating-pill floating-pill--discount" type="button" onclick="document.getElementById('ButtercupDiscountModal').hidden=false" aria-label="Get 10% Off">
+    {% render 'icon', name: 'tag' %}
+    <span>Get 10% Off</span>
+  </button>
+  <button class="floating-pill floating-pill--rewards" type="button" onclick="document.getElementById('ButtercupRewardsModal').hidden=false" aria-label="Buttercup Rewards">
+    {% render 'icon', name: 'heart' %}
+    <span class="floating-pill__label">Rewards</span>
+  </button>
+
+  <div id="ButtercupDiscountModal" class="floating-popover floating-popover--left" hidden role="dialog" aria-label="Welcome Offer">
+    <div class="floating-popover__head floating-popover__head--butter">
+      <div class="floating-popover__top">
+        <span class="eyebrow">Welcome Offer</span>
+        <button class="icon-button" type="button" onclick="this.closest('.floating-popover').hidden=true" aria-label="Close">{% render 'icon', name: 'close' %}</button>
+      </div>
+      <h3>Unlock 10% off your first order.</h3>
+      <p>Sign up for Buttercup Baby Store updates, Pasadena events, and exclusive member offers.</p>
+    </div>
+    <div class="floating-popover__body">
+      {% form 'customer' %}
+        <input type="hidden" name="contact[tags]" value="newsletter,welcome-10">
+        <input type="email" name="contact[email]" placeholder="Enter your email address" required>
+        <button class="button" type="submit">Claim 10% Off &rarr;</button>
+      {% endform %}
+      <small>Select brand exclusions apply. Valid on first online order.</small>
+    </div>
+  </div>
+
+  <div id="ButtercupRewardsModal" class="floating-popover floating-popover--right" hidden role="dialog" aria-label="Buttercup Rewards">
+    <div class="floating-popover__head floating-popover__head--plum">
+      <div class="floating-popover__top">
+        <span class="eyebrow">Buttercup Rewards</span>
+        <button class="icon-button" type="button" onclick="this.closest('.floating-popover').hidden=true" aria-label="Close">{% render 'icon', name: 'close' %}</button>
+      </div>
+      <h3>Welcome to Rewards</h3>
+      <p>Earn points on every purchase and redeem for store credit online or in Pasadena.</p>
+    </div>
+    <div class="floating-popover__body">
+      <div class="floating-popover__box">
+        <strong>Become a member</strong>
+        <a class="button" href="{{ routes.account_register_url }}">Join now</a>
+        <a class="floating-popover__signin" href="{{ routes.account_login_url }}">Already have an account? Sign in</a>
+      </div>
+    </div>
+  </div>
+</div>

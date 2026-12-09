@@ -1,0 +1,26 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "show_bar": true,
+        "text": "Complimentary shipping on orders over $75",
+        "secondary_text": "Visit our Pasadena store",
+        "secondary_link": "/#store"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "utility_menu": "",
+        "shopping_menu": "main-menu"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

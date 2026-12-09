@@ -1,0 +1,15 @@
+{% liquid
+  assign return_collection = collection
+  if return_collection == blank and product.collections.first != blank
+    assign return_collection = product.collections.first
+  endif
+%}
+{% if return_collection != blank %}
+  <div class="page-width product-back-link">
+    <a class="back-to-collection" href="{{ return_collection.url }}">← Back to {{ return_collection.title }}</a>
+  </div>
+{% endif %}
+
+{% schema %}
+{ "name": "Back to collection", "settings": [] }
+{% endschema %}

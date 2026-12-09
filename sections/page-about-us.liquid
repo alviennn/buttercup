@@ -1,0 +1,46 @@
+<section class="section page-width buttercup-subpage">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a> / <span>{{ page.title | default: 'About Us' }}</span>
+  </nav>
+  <div class="about-hero-grid">
+    <div class="about-hero-grid__media">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'eager', alt: section.settings.heading }}
+      {% else %}
+        <img src="{{ 'reference-family.jpg' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="900" height="700">
+      {% endif %}
+    </div>
+    <div class="about-hero-grid__body">
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1>{{ section.settings.heading }}</h1>
+      <div class="rte">
+        {% if page.content != blank %}
+          {{ page.content }}
+        {% else %}
+          <p>{{ section.settings.body }}</p>
+        {% endif %}
+      </div>
+      <div class="about-store-box">
+        <strong>{{ section.settings.store_name }}</strong>
+        <p>{{ section.settings.store_address }}</p>
+        <p>{{ section.settings.store_hours }} &middot; {{ section.settings.store_phone }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Us Page",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Showroom or family photo" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Pasadena, CA · Paseo Colorado" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Thoughtful baby gear, guided by real experience." },
+    { "type": "textarea", "id": "body", "label": "Fallback story", "default": "Buttercup Baby Store is Pasadena’s trusted destination for modern parents. From hands-on stroller test drives to certified car seat guidance, our team helps you choose safe, lasting essentials for every milestone." },
+    { "type": "text", "id": "store_name", "label": "Store name", "default": "Buttercup Baby Store — Paseo Colorado" },
+    { "type": "text", "id": "store_address", "label": "Address", "default": "300 E. Colorado Blvd, Suite 157, Pasadena, CA 91101" },
+    { "type": "text", "id": "store_hours", "label": "Hours", "default": "Mon–Sat 10–9 · Sun 11–6" },
+    { "type": "text", "id": "store_phone", "label": "Phone", "default": "(626) 796-0066" }
+  ]
+}
+{% endschema %}

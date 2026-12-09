@@ -1,0 +1,17 @@
+<form class="facets__form" id="FacetForm-{{ section.id }}">
+  {% for filter in results.filters %}
+    <details class="facets__group" open>
+      <summary>{{ filter.label }}</summary>
+      {% case filter.type %}
+        {% when 'boolean', 'list' %}
+          <ul class="facets__list">
+            {% for value in filter.values %}<li class="facets__item"><label><input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>{{ value.label }}</label><span>{{ value.count }}</span></li>{% endfor %}
+          </ul>
+        {% when 'price_range' %}
+          <div class="facets__list"><label>Min <input class="sort-select" type="number" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}" min="0" placeholder="0"></label><label>Max <input class="sort-select" type="number" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}" min="0" placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"></label></div>
+      {% endcase %}
+    </details>
+  {% endfor %}
+  <input type="hidden" name="sort_by" value="{{ results.sort_by | default: results.default_sort_by }}">
+  <div class="facets__actions"><button class="button" type="submit">Apply</button><a class="button button--secondary" href="{{ results.url | default: routes.all_products_collection_url }}">Clear</a></div>
+</form>

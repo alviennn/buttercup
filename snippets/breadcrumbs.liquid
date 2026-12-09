@@ -1,0 +1,6 @@
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="{{ routes.root_url }}">Home</a>
+  <span aria-hidden="true">/</span>
+  {% if collection %}<a href="{{ collection.url }}">{{ collection.title }}</a>{% endif %}
+  {% if product %}<span aria-hidden="true">/</span><span>{{ product.title }}</span>{% elsif collection %}<span class="visually-hidden">Current: </span>{% endif %}
+</nav>

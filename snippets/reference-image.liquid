@@ -1,0 +1,3 @@
+{% comment %}Prototype photography fallback; merchant image pickers always take precedence.{% endcomment %}
+{% assign reference_asset = 'reference-' | append: name | append: '.jpg' %}
+<img src="{{ reference_asset | asset_url }}" alt="{{ alt | escape }}" width="{{ width | default: 900 }}" height="{{ height | default: 900 }}" loading="{{ loading | default: 'lazy' }}" class="{{ class }}">

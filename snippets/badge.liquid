@@ -1,0 +1,9 @@
+{% if product.available == false %}
+  <span class="badge badge--muted">Sold out</span>
+{% elsif product.compare_at_price_max > product.price %}
+  <span class="badge badge--sale">Sale</span>
+{% elsif product.tags contains 'Best seller' %}
+  <span class="badge">Best seller</span>
+{% elsif product.tags contains 'New' %}
+  <span class="badge badge--new">New</span>
+{% endif %}

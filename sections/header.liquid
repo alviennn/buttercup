@@ -1,0 +1,186 @@
+<header class="site-header">
+  {% if section.settings.use_reference_navigation %}
+    {% render 'reference-navigation', mode: 'utility' %}
+  {% elsif section.settings.utility_menu != blank %}
+    <nav class="utility-nav" aria-label="Explore">
+      <ul class="page-width utility-nav__list">
+        {% for link in section.settings.utility_menu.links %}
+          <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+
+  <div class="page-width site-header__main">
+    <menu-drawer>
+      <button class="icon-button mobile-trigger" type="button" data-menu-open aria-expanded="false" aria-controls="MobileMenu-{{ section.id }}" aria-label="Open menu">{% render 'icon', name: 'menu' %}</button>
+      <div class="menu-drawer__overlay" data-menu-panel>
+        <div id="MobileMenu-{{ section.id }}" class="menu-drawer__panel" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <div class="menu-drawer__header"><strong>Menu</strong><button class="icon-button" type="button" data-menu-close aria-label="Close menu">{% render 'icon', name: 'close' %}</button></div>
+
+          <div data-menu-root>
+          {% if section.settings.use_reference_navigation %}
+            {% render 'reference-navigation', mode: 'mobile-root', section_id: section.id %}
+          {% elsif section.settings.shopping_menu != blank %}
+            <p class="mobile-nav__heading">Shop</p>
+            <ul class="mobile-nav">
+              {% for link in section.settings.shopping_menu.links %}
+                <li>
+                  {% if link.links != blank %}
+                    <button class="mobile-nav__drill" type="button" data-submenu-open="Submenu-{{ section.id }}-{{ forloop.index }}" aria-controls="Submenu-{{ section.id }}-{{ forloop.index }}" aria-expanded="false">{{ link.title }}{% render 'icon', name: 'arrow' %}</button>
+                  {% else %}
+                    <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+
+          {% unless section.settings.use_reference_navigation %}{% if section.settings.utility_menu != blank %}
+            <p class="mobile-nav__heading">Explore</p>
+            <ul class="mobile-nav mobile-nav--utility">
+              {% for link in section.settings.utility_menu.links %}
+                <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}{% endunless %}
+
+          <p class="mobile-nav__heading">Account</p>
+          <ul class="mobile-nav mobile-nav--account">
+            {% if shop.customer_accounts_enabled %}<li><a href="{{ routes.account_url }}">Customer account</a></li>{% endif %}
+            <li><a href="{{ routes.cart_url }}">Cart (<span data-cart-count>{{ cart.item_count }}</span>)</a></li>
+          </ul>
+          </div>
+          {% if section.settings.use_reference_navigation %}
+            {% render 'reference-navigation', mode: 'mobile-submenus', section_id: section.id %}
+          {% else %}{% for link in section.settings.shopping_menu.links %}
+            {% if link.links != blank %}
+              <div id="Submenu-{{ section.id }}-{{ forloop.index }}" data-submenu hidden>
+                <button class="mobile-nav__back" type="button" data-submenu-back>&larr; Back to Shop</button>
+                <h2>{{ link.title }}</h2>
+                <ul class="mobile-nav">
+                  {% for childlink in link.links %}
+                    <li><a href="{{ childlink.url }}">{{ childlink.title }}</a>
+                      {% if childlink.links != blank %}<ul>{% for grandchild in childlink.links %}<li><a href="{{ grandchild.url }}">{{ grandchild.title }}</a></li>{% endfor %}</ul>{% endif %}
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
+          {% endfor %}{% endif %}
+        </div>
+      </div>
+    </menu-drawer>
+
+    <a class="site-logo" href="{{ routes.root_url }}">
+      {% if settings.logo %}{{ settings.logo | image_url: width: settings.logo_width | image_tag: widths: '120, 160, 200, 260, 320', width: settings.logo_width, alt: shop.name }}{% else %}<img src="{{ 'logo-navbar.png' | asset_url }}" alt="{{ shop.name | escape }}" width="168" height="82">{% endif %}
+    </a>
+    <form class="header-search" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="HeaderSearch">Search the store</label>
+      {% render 'icon', name: 'search' %}
+      <input id="HeaderSearch" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search strollers, car seats, brands…">
+      <button type="submit">Search</button>
+    </form>
+    <div class="header-actions">
+      {% if shop.customer_accounts_enabled %}<a class="icon-button account-link" href="{{ routes.account_url }}" aria-label="Account">{% render 'icon', name: 'account' %}</a>{% endif %}
+      <a class="icon-button cart-link" href="{{ routes.cart_url }}" aria-label="Cart with {{ cart.item_count }} items">{% render 'icon', name: 'cart' %}<span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+  <div class="mobile-search-bar">
+    <form class="mobile-search-bar__form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="MobileHeaderSearch">Search products</label>
+      {% render 'icon', name: 'search' %}
+      <input id="MobileHeaderSearch" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search strollers, car seats, brands...">
+    </form>
+  </div>
+
+  {% if section.settings.use_reference_navigation %}
+    {% render 'reference-navigation', mode: 'desktop' %}
+  {% elsif section.settings.shopping_menu != blank %}
+    <nav class="main-nav" aria-label="Shop">
+      <ul class="page-width main-nav__list">
+        {% for link in section.settings.shopping_menu.links %}
+          {% assign normalized_title = link.title | downcase %}
+          <li class="main-nav__item{% if normalized_title == 'sale' %} main-nav__item--sale{% elsif link.links != blank %} main-nav__item--mega{% endif %}">
+            <a class="main-nav__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}{% if link.links != blank %}<span class="main-nav__chevron">{% render 'icon', name: 'chevron' %}</span>{% endif %}</a>
+            {% if link.links != blank %}
+              <div class="main-nav__mega" role="region" aria-label="{{ link.title | escape }} menu">
+                <div class="main-nav__mega-inner page-width">
+                  {% assign has_grandchildren = false %}
+                  {% for childlink in link.links %}{% if childlink.links != blank %}{% assign has_grandchildren = true %}{% endif %}{% endfor %}
+                  {% if has_grandchildren %}
+                    {% for childlink in link.links limit: 3 %}
+                      <div class="main-nav__mega-col">
+                        <div class="main-nav__mega-head">
+                          <p class="main-nav__mega-title">{{ childlink.title }}</p>
+                          {% if forloop.first %}<a class="main-nav__mega-viewall" href="{{ link.url }}">View all <span aria-hidden="true">&rsaquo;</span></a>{% else %}<span class="main-nav__mega-spacer" aria-hidden="true"></span>{% endif %}
+                        </div>
+                        <ul class="main-nav__mega-list">
+                          {% for grandchild in childlink.links %}<li><a href="{{ grandchild.url }}">{{ grandchild.title }}</a></li>{% endfor %}
+                        </ul>
+                      </div>
+                    {% endfor %}
+                  {% else %}
+                    {% assign total = link.links.size %}
+                    {% assign col_size = total | plus: 2 | divided_by: 3 %}
+                    <div class="main-nav__mega-col">
+                      <div class="main-nav__mega-head">
+                        <p class="main-nav__mega-title">{{ link.title }}</p>
+                        <a class="main-nav__mega-viewall" href="{{ link.url }}">View all <span aria-hidden="true">&rsaquo;</span></a>
+                      </div>
+                      <ul class="main-nav__mega-list">
+                        {% for childlink in link.links limit: col_size %}<li><a href="{{ childlink.url }}">{{ childlink.title }}</a></li>{% endfor %}
+                      </ul>
+                    </div>
+                    <div class="main-nav__mega-col">
+                      <div class="main-nav__mega-head"><p class="main-nav__mega-title">&nbsp;</p><span class="main-nav__mega-spacer" aria-hidden="true"></span></div>
+                      <ul class="main-nav__mega-list">
+                        {% for childlink in link.links offset: col_size limit: col_size %}<li><a href="{{ childlink.url }}">{{ childlink.title }}</a></li>{% endfor %}
+                      </ul>
+                    </div>
+                    <div class="main-nav__mega-col">
+                      {% assign offset_third = col_size | times: 2 %}
+                      <div class="main-nav__mega-head"><p class="main-nav__mega-title">&nbsp;</p><span class="main-nav__mega-spacer" aria-hidden="true"></span></div>
+                      <ul class="main-nav__mega-list">
+                        {% for childlink in link.links offset: offset_third %}<li><a href="{{ childlink.url }}">{{ childlink.title }}</a></li>{% endfor %}
+                      </ul>
+                    </div>
+                  {% endif %}
+                  <a class="main-nav__mega-promo" href="{{ routes.collections_url }}/strollers">
+                    <img src="{{ 'campaign-uppababy.jpg' | asset_url }}" alt="Compact &amp; lightweight strollers" loading="lazy" width="320" height="400">
+                    <div class="main-nav__mega-scrim">
+                      <span class="main-nav__mega-eyebrow">Ready for your next outing</span>
+                      <strong class="main-nav__mega-ptitle">Compact &amp; lightweight</strong>
+                      <span class="main-nav__mega-pdesc">Find your everyday stroller.</span>
+                      <span class="main-nav__mega-cta">Shop strollers</span>
+                    </div>
+                  </a>
+                  <a class="main-nav__mega-promo" href="{{ routes.collections_url }}/nursery">
+                    <img src="{{ 'campaign-nursery.jpg' | asset_url }}" alt="Build the nursery" loading="lazy" width="320" height="400">
+                    <div class="main-nav__mega-scrim">
+                      <span class="main-nav__mega-eyebrow">A space to grow</span>
+                      <strong class="main-nav__mega-ptitle">Build the nursery</strong>
+                      <span class="main-nav__mega-pdesc">Thoughtful pieces for little beginnings.</span>
+                      <span class="main-nav__mega-cta">Explore nursery</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "checkbox", "id": "use_reference_navigation", "label": "Use PRD reference navigation", "default": true, "info": "Turn off to use the Shopify menus selected below." },
+    { "type": "link_list", "id": "utility_menu", "label": "Utility / explore menu", "info": "Home, Catalog, Blog, About us, Brand List, Rewards, Baby Registry, and branded destinations." },
+    { "type": "link_list", "id": "shopping_menu", "label": "Primary shopping menu", "default": "main-menu", "info": "Sale, Car Seats, Strollers, Gear, Feeding, Bath & Potty, Toys, Clothing, and Shoes. Child links become dropdowns." }
+  ]
+}
+{% endschema %}

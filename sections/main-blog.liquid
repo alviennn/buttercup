@@ -1,0 +1,83 @@
+<section class="section page-width buttercup-subpage">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a> / <span>{{ blog.title }}</span>
+  </nav>
+  <header class="subpage-hero">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1>{{ blog.title }}</h1>
+    {% if section.settings.subtitle != blank %}<p class="subpage-hero__desc">{{ section.settings.subtitle }}</p>{% endif %}
+  </header>
+
+  {% if blog.all_tags.size > 0 %}
+    <nav class="collection-pills" aria-label="Blog topics">
+      <a class="collection-pill{% if current_tags == blank %} is-active{% endif %}" href="{{ blog.url }}">All Articles</a>
+      {% for tag in blog.all_tags %}
+        <a class="collection-pill{% if current_tags contains tag %} is-active{% endif %}" href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  {% paginate blog.articles by section.settings.articles_per_page %}
+    {% if blog.articles.size > 0 %}
+      {% assign featured = blog.articles.first %}
+      {% if paginate.current_page == 1 %}
+        <article class="blog-featured-card">
+          <div class="blog-featured-card__media">
+            {% if featured.image %}
+              {{ featured.image | image_url: width: 1200 | image_tag: loading: 'eager', alt: featured.title }}
+            {% else %}
+              <img src="{{ 'campaign-uppababy.jpg' | asset_url }}" alt="{{ featured.title | escape }}" width="900" height="600">
+            {% endif %}
+          </div>
+          <div class="blog-featured-card__body">
+            <p class="eyebrow">Featured Guide{% if featured.tags.size > 0 %} &middot; {{ featured.tags.first }}{% endif %}</p>
+            <h2><a href="{{ featured.url }}">{{ featured.title }}</a></h2>
+            <p class="blog-featured-card__excerpt">{{ featured.excerpt_or_content | strip_html | truncate: 180 }}</p>
+            <a class="button" href="{{ featured.url }}">Read article &rarr;</a>
+          </div>
+        </article>
+      {% endif %}
+
+      <div class="blog-grid">
+        {% for article in blog.articles %}
+          {% if paginate.current_page == 1 and forloop.first %}{% continue %}{% endif %}
+          <article class="blog-card">
+            <a class="blog-card__media" href="{{ article.url }}">
+              {% if article.image %}
+                {{ article.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: article.title }}
+              {% else %}
+                <img src="{{ 'campaign-nursery.jpg' | asset_url }}" alt="{{ article.title | escape }}" loading="lazy" width="600" height="400">
+              {% endif %}
+            </a>
+            <div class="blog-card__body">
+              <p class="eyebrow">{{ article.published_at | date: '%B %d, %Y' }}</p>
+              <h3><a href="{{ article.url }}">{{ article.title }}</a></h3>
+              <p>{{ article.excerpt_or_content | strip_html | truncate: 120 }}</p>
+              <a class="text-link" href="{{ article.url }}">Read more &rarr;</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      {% if paginate.pages > 1 %}
+        <nav class="pagination" aria-label="Pagination">{{ paginate | default_pagination }}</nav>
+      {% endif %}
+    {% else %}
+      <div class="empty-state">
+        <h2>No articles yet</h2>
+        <p>Check back soon for stroller guides, car seat safety tips, and Pasadena store events.</p>
+      </div>
+    {% endif %}
+  {% endpaginate %}
+</section>
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Journal & Buying Guides" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Expert stroller comparisons, car seat safety tips, and nursery inspiration from our Pasadena team." },
+    { "type": "range", "id": "articles_per_page", "label": "Articles per page", "min": 4, "max": 16, "step": 3, "default": 10 }
+  ]
+}
+{% endschema %}

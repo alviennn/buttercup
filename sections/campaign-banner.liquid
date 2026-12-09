@@ -1,0 +1,84 @@
+<section class="section section--compact campaign-banner-section">
+  <div class="page-width">
+    {% if section.settings.layout == 'dual' and section.blocks.size > 0 %}
+      <div class="campaign-dual-grid">
+        {% for block in section.blocks %}
+          <article class="campaign-card campaign-card--dual" {{ block.shopify_attributes }}>
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', class: 'campaign-card__img', alt: block.settings.heading }}
+            {% elsif block.settings.fallback_asset != blank %}
+              <img class="campaign-card__img" src="{{ block.settings.fallback_asset | asset_url }}" alt="{{ block.settings.heading | escape }}" loading="lazy">
+            {% endif %}
+            <div class="campaign-card__scrim campaign-card__scrim--bottom">
+              {% if block.settings.eyebrow != blank %}<p class="eyebrow campaign-card__eyebrow">{{ block.settings.eyebrow }}</p>{% endif %}
+              <h2>{{ block.settings.heading }}</h2>
+              {% if block.settings.button_label != blank %}
+                <a class="button button--light" href="{{ block.settings.button_link | default: '/collections/all' }}">{{ block.settings.button_label }} {% render 'icon', name: 'arrow' %}</a>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <article class="campaign-card campaign-card--full">
+        {% if section.settings.image != blank %}
+          {{ section.settings.image | image_url: width: 1800 | image_tag: loading: 'lazy', class: 'campaign-card__img', alt: section.settings.heading }}
+        {% elsif section.settings.fallback_asset != blank %}
+          <img class="campaign-card__img" src="{{ section.settings.fallback_asset | asset_url }}" alt="{{ section.settings.heading | escape }}" loading="lazy">
+        {% endif %}
+        <div class="campaign-card__scrim campaign-card__scrim--left">
+          <div class="campaign-card__copy">
+            {% if section.settings.eyebrow != blank %}<p class="eyebrow campaign-card__eyebrow">{{ section.settings.eyebrow }}</p>{% endif %}
+            <h2>{{ section.settings.heading }}</h2>
+            {% if section.settings.text != blank %}<p class="campaign-card__text">{{ section.settings.text }}</p>{% endif %}
+            {% if section.settings.button_label != blank %}
+              <a class="button button--light" href="{{ section.settings.button_link | default: '/collections/all' }}">{{ section.settings.button_label }} {% render 'icon', name: 'arrow' %}</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Campaign banner",
+  "tag": "section",
+  "max_blocks": 2,
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "default": "full",
+      "options": [
+        { "value": "full", "label": "Full-width spotlight" },
+        { "value": "dual", "label": "Two-column banners" }
+      ]
+    },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Brand spotlight" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Effortless Strolling. Built to Grow." },
+    { "type": "text", "id": "text", "label": "Description" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Find Your Stroller" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "image_picker", "id": "image", "label": "Banner image" },
+    { "type": "text", "id": "fallback_asset", "label": "Fallback asset filename", "default": "campaign-uppababy.jpg" }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner card",
+      "settings": [
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The Nursery Edit" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Non-Toxic Nursery Built to Grow." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Safe Nursery" },
+        { "type": "url", "id": "button_link", "label": "Button link" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "fallback_asset", "label": "Fallback asset filename", "default": "campaign-nursery.jpg" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Campaign banner" }]
+}
+{% endschema %}

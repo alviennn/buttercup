@@ -1,0 +1,95 @@
+{
+  "source": "/assets/brand-logos.png",
+  "logos": [
+    {
+      "id": "uppababy",
+      "name": "UPPAbaby",
+      "file": "/assets/brands/uppababy.png",
+      "width": 344,
+      "height": 99,
+      "format": "PNG",
+      "background": "transparent"
+    },
+    {
+      "id": "nuna",
+      "name": "Nuna",
+      "file": "/assets/brands/nuna.png",
+      "width": 259,
+      "height": 87,
+      "format": "PNG",
+      "background": "transparent"
+    },
+    {
+      "id": "veer",
+      "name": "Veer",
+      "file": "/assets/brands/veer.png",
+      "width": 239,
+      "height": 94,
+      "format": "PNG",
+      "background": "transparent"
+    },
+    {
+      "id": "doona",
+      "name": "Doona",
+      "file": "/assets/brands/doona.png",
+      "width": 209,
+      "height": 121,
+      "format": "PNG",
+      "background": "transparent"
+    },
+    {
+      "id": "maxi-cosi",
+      "name": "Maxi-Cosi",
+      "file": "/assets/brands/maxi-cosi.png",
+      "width": 344,
+      "height": 122,
+      "format": "PNG",
+      "background": "transparent"
+    },
+    {
+      "id": "babyzen",
+      "name": "BABYZEN",
+      "file": "/assets/brands/babyzen.png",
+      "width": 334,
+      "height": 127,
+      "format": "PNG",
+      "background": "transparent"
+    },
+    {
+      "id": "stokke",
+      "name": "Stokke",
+      "file": "/assets/brands/stokke.png",
+      "width": 161,
+      "height": 143,
+      "format": "PNG",
+      "background": "transparent"
+    },
+    {
+      "id": "bob-gear",
+      "name": "BOB Gear",
+      "file": "/assets/brands/bob-gear.png",
+      "width": 378,
+      "height": 144,
+      "format": "PNG",
+      "background": "transparent"
+    },
+    {
+      "id": "bugaboo",
+      "name": "Bugaboo",
+      "file": "/assets/brands/bugaboo.png",
+      "width": 334,
+      "height": 107,
+      "format": "PNG",
+      "background": "transparent"
+    },
+    {
+      "id": "cybex",
+      "name": "Cybex",
+      "file": "/assets/brands/cybex.png",
+      "width": 234,
+      "height": 94,
+      "format": "PNG",
+      "background": "transparent"
+    }
+  ]
+}

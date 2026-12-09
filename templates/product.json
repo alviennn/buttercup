@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "tech_specs": { "type": "collapsible_row", "settings": { "heading": "Tech specs", "content": "" } },
+        "functions": { "type": "collapsible_row", "settings": { "heading": "Functions & features", "content": "" } },
+        "care": { "type": "collapsible_row", "settings": { "heading": "Care instructions", "content": "" } },
+        "compatibility": { "type": "collapsible_row", "settings": { "heading": "Compatible with", "content": "" } },
+        "shipping": { "type": "collapsible_row", "settings": { "heading": "Shipping & returns", "content": "<p>Shipping, pickup, and return details can be maintained here in the Theme Editor.</p>" } }
+      },
+      "block_order": ["tech_specs", "functions", "care", "compatibility", "shipping"],
+      "settings": { "show_quantity": true, "show_dynamic_checkout": false }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": { "heading": "You may also like", "products_to_show": 4 }
+    }
+  },
+  "order": ["main", "recommendations"]
+}

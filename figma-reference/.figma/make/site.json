@@ -1,0 +1,10 @@
+{
+  "description": "Streamlines product requirement analysis and development, enabling teams to efficiently translate PRD insights into actionable project plans.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

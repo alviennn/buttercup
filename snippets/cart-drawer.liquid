@@ -1,0 +1,32 @@
+<cart-drawer id="ButtercupCartDrawer" class="buttercup-cart-drawer" data-currency="{{ cart.currency.iso_code | default: shop.currency }}" hidden>
+  <div class="buttercup-cart-drawer__backdrop" data-cart-close></div>
+  <aside class="buttercup-cart-drawer__panel" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="buttercup-cart-drawer__head">
+      <h2>Your Bag (<span data-cart-count>{{ cart.item_count }}</span>)</h2>
+      <button class="icon-button" type="button" data-cart-close aria-label="Close bag">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="buttercup-cart-drawer__ship" data-cart-shipping>
+      {% if cart.total_price >= 7500 %}
+        &#10003; You unlocked complimentary shipping (orders $75+)
+      {% else %}
+        Free shipping on orders over $75
+      {% endif %}
+      <div class="buttercup-cart-drawer__bar"><span data-cart-ship-fill style="width: 100%"></span></div>
+    </div>
+    <div class="buttercup-cart-drawer__items" data-cart-items>
+      <p class="buttercup-cart-drawer__empty">Loading your bag…</p>
+    </div>
+    <div class="buttercup-cart-drawer__foot">
+      <div class="buttercup-cart-drawer__pickup">
+        <strong>Free Pasadena Store Pickup Available</strong>
+        <span>300 E. Colorado Blvd, Suite 157 &middot; Paseo Colorado</span>
+      </div>
+      <div class="buttercup-cart-drawer__subtotal">
+        <span>Subtotal</span>
+        <strong data-cart-subtotal>{{ cart.total_price | money }}</strong>
+      </div>
+      <a class="button" href="/checkout">Proceed to Checkout &rarr;</a>
+      <a class="buttercup-cart-drawer__viewcart" href="{{ routes.cart_url }}">View full bag</a>
+    </div>
+  </aside>
+</cart-drawer>

@@ -1,0 +1,128 @@
+{% comment %}Confirmed navigation inventory from figma-reference/docs/PRD.md Appendix A.{% endcomment %}
+{% case mode %}
+  {% when 'utility' %}
+    <nav class="utility-nav" aria-label="Explore"><ul class="page-width utility-nav__list">
+      <li><a href="{{ routes.root_url }}">Home</a></li><li><a href="{{ routes.all_products_collection_url }}">Catalog</a></li><li><a href="/blogs/news">Blog</a></li><li><a href="/pages/about-us">About us</a></li><li><a href="/pages/brand-list">Brand List</a></li><li><a href="#rewards" onclick="event.preventDefault();document.getElementById('ButtercupRewardsModal').hidden=false">Rewards</a></li><li><a href="/apps/giftregistry">Baby Registry</a></li><li><a class="utility-nav__featured" href="{{ routes.collections_url }}/uppababy">UPPAbaby Select Your Style</a></li>
+    </ul></nav>
+  {% when 'desktop' %}
+    {% assign labels = 'Sale|Car Seats|Strollers|Gear|Feeding|Bath & Potty|Toys|Clothing|Shoes' | split: '|' %}
+    {% assign handles = 'sale|car-seats|strollers|gear|feeding|bath-potty|toys|clothing|shoes' | split: '|' %}
+    <nav class="main-nav" aria-label="Shop"><ul class="page-width main-nav__list">
+      {% for label in labels %}{% assign handle = handles[forloop.index0] %}{% capture destination %}{{ routes.collections_url }}/{{ handle }}{% endcapture %}
+        <li class="main-nav__item{% if label == 'Sale' %} main-nav__item--sale{% else %} main-nav__item--mega{% endif %}">
+          <a class="main-nav__link" href="{{ destination }}">{{ label }}{% unless label == 'Sale' %}<span class="main-nav__chevron">{% render 'icon', name: 'chevron' %}</span>{% endunless %}</a>
+          {% unless label == 'Sale' %}
+            {% assign promo1_eyebrow = 'Ready for your next outing' %}
+            {% assign promo1_title = 'Compact & lightweight' %}
+            {% assign promo1_desc = 'Find your everyday stroller.' %}
+            {% assign promo1_cta = 'Shop strollers' %}
+            {% assign promo1_img = 'campaign-uppababy.jpg' | asset_url %}
+            {% assign promo1_q = 'strollers' %}
+            {% case label %}
+              {% when 'Car Seats' %}
+                {% assign c1_title = 'Car Seats' %}{% assign c1 = 'Infant Car Seats|Convertible Car Seats|Booster Seats' | split: '|' %}
+                {% assign c2_title = 'Accessories' %}{% assign c2 = 'Car Seat Accessories' | split: '|' %}
+                {% assign c3_title = 'Offers' %}{% assign c3 = 'Car Seat Sales' | split: '|' %}
+              {% when 'Strollers' %}
+                {% assign c1_title = 'Strollers' %}{% assign c1 = 'Full-Size Strollers|Compact Strollers|Travel Systems|Double Strollers' | split: '|' %}
+                {% assign c2_title = 'Specialty Strollers' %}{% assign c2 = 'Stroller-Wagon|Jogging Strollers|Bicycle Trailers' | split: '|' %}
+                {% assign c3_title = 'More' %}{% assign c3 = 'Stroller Accessories|Stroller Sale' | split: '|' %}
+              {% when 'Gear' %}
+                {% assign c1_title = 'Baby Gear' %}{% assign c1 = 'Diaper Bag|Baby Carriers & Slings|Swings & Bouncers|Playards & Travel Cribs' | split: '|' %}
+                {% assign c2_title = 'Play & Activity' %}{% assign c2 = 'Activity Centers & Jumpers|Walkers & Activity Tablets' | split: '|' %}
+                {% assign c3_title = 'Safety & Travel' %}{% assign c3 = 'Monitors|Safety & Child Proofing|Travel Accessories' | split: '|' %}
+              {% when 'Feeding' %}
+                {% assign c1_title = 'Feeding' %}{% assign c1 = 'Bottle Feeding|Breastfeeding|Food Prep & Storage|Pacifiers & Accessories|Teethers & Accessories' | split: '|' %}
+                {% assign c2_title = 'Seating & Cups' %}{% assign c2 = 'High Chairs|Booster Seats|Sippy & Training Cups|Bibs & Burp Cloths' | split: '|' %}
+                {% assign c3_title = 'Mealtime & Clean' %}{% assign c3 = 'Kitchen Cleaning|Dishes & Utensils|Kid Backpacks & Lunch Bags|Mealtime Play & Placemats' | split: '|' %}
+              {% when 'Bath & Potty' %}
+                {% assign c1_title = 'Bath' %}{% assign c1 = 'Bath Tubs|Bath Safety & Organization|Bath Toys|Wash Cloths & Hooded Towels' | split: '|' %}
+                {% assign c2_title = 'Potty & Cleaning' %}{% assign c2 = 'Potty Training|Step Stools|Cleaning Products' | split: '|' %}
+                {% assign c3_title = 'Care & Hygiene' %}{% assign c3 = 'Grooming & Hygiene|Skin & Hair Care|First Aid' | split: '|' %}
+              {% when 'Toys' %}
+                {% assign c1_title = 'Toys & Play' %}{% assign c1 = 'Infant Toys (0-12M)|Toddler Toys (1-3)|Bath Toys|Dolls & Doll Houses|Stuffed Animals|Building and Stacking Toys' | split: '|' %}
+                {% assign c2_title = 'Active & Learning' %}{% assign c2 = 'Musical Instrument|Scooters, Bikes, & Ride-On|Puzzles & Games|Learning & S.T.E.M|Books & Music' | split: '|' %}
+                {% assign c3_title = 'Creative & Playroom' %}{% assign c3 = 'Arts & Crafts|Pretend Play|Tables & Chairs|Toy Storage|Outdoor Play' | split: '|' %}
+                {% assign promo1_eyebrow = 'A little more wonder' %}{% assign promo1_title = 'Time to play' %}{% assign promo1_desc = 'Discover new ways to learn and explore.' %}{% assign promo1_cta = 'Shop toys' %}{% assign promo1_q = 'toys' %}
+              {% when 'Clothing' %}
+                {% assign c1_title = 'Everyday Wear' %}{% assign c1 = 'Onesies|Pajamas|Sleepers|Tops|Bottoms' | split: '|' %}
+                {% assign c2_title = 'Outfits & Outerwear' %}{% assign c2 = 'Rompers|Dresses|Bloomers|Outerwear|Swimwear' | split: '|' %}
+                {% assign c3_title = 'Accessories & Diapers' %}{% assign c3 = 'Hats|Mitts|Booties|Cloth Diaper & Accessories' | split: '|' %}
+                {% assign promo1_eyebrow = 'Soft layers, little adventures' %}{% assign promo1_title = 'Made for every day' %}{% assign promo1_desc = 'Comfort from playtime to bedtime.' %}{% assign promo1_cta = 'Shop clothing' %}{% assign promo1_q = 'clothing' %}
+              {% when 'Shoes' %}
+                {% assign c1_title = 'Shoes' %}{% assign c1 = 'Boy Shoes|Girl Shoes' | split: '|' %}
+                {% assign c2_title = '' %}{% assign c2 = blank %}
+                {% assign c3_title = '' %}{% assign c3 = blank %}
+                {% assign promo1_eyebrow = 'For every little step' %}{% assign promo1_title = 'Little feet, big days' %}{% assign promo1_desc = 'Find their next favorite pair.' %}{% assign promo1_cta = 'Shop shoes' %}{% assign promo1_q = 'shoes' %}
+            {% endcase %}
+            <div class="main-nav__mega" role="region" aria-label="{{ label }} menu">
+              <div class="main-nav__mega-inner page-width">
+                <div class="main-nav__mega-col">
+                  <div class="main-nav__mega-head">
+                    <p class="main-nav__mega-title">{{ c1_title }}</p>
+                    <a class="main-nav__mega-viewall" href="{{ destination }}">View all <span aria-hidden="true">&rsaquo;</span></a>
+                  </div>
+                  <ul class="main-nav__mega-list">{% for child in c1 %}<li><a href="{{ routes.collections_url }}/{{ child | handle }}">{{ child }}</a></li>{% endfor %}</ul>
+                </div>
+                <div class="main-nav__mega-col">
+                  <div class="main-nav__mega-head">
+                    <p class="main-nav__mega-title">{{ c2_title }}</p>
+                    <span class="main-nav__mega-spacer" aria-hidden="true"></span>
+                  </div>
+                  <ul class="main-nav__mega-list">{% for child in c2 %}<li><a href="{{ routes.collections_url }}/{{ child | handle }}">{{ child }}</a></li>{% endfor %}</ul>
+                </div>
+                <div class="main-nav__mega-col">
+                  <div class="main-nav__mega-head">
+                    <p class="main-nav__mega-title">{{ c3_title }}</p>
+                    <span class="main-nav__mega-spacer" aria-hidden="true"></span>
+                  </div>
+                  <ul class="main-nav__mega-list">{% for child in c3 %}<li><a href="{{ routes.collections_url }}/{{ child | handle }}">{{ child }}</a></li>{% endfor %}</ul>
+                </div>
+                <a class="main-nav__mega-promo" href="{{ routes.collections_url }}/{{ promo1_q }}">
+                  <img src="{{ promo1_img }}" alt="{{ promo1_title }}" loading="lazy" width="320" height="400">
+                  <div class="main-nav__mega-scrim">
+                    <span class="main-nav__mega-eyebrow">{{ promo1_eyebrow }}</span>
+                    <strong class="main-nav__mega-ptitle">{{ promo1_title }}</strong>
+                    <span class="main-nav__mega-pdesc">{{ promo1_desc }}</span>
+                    <span class="main-nav__mega-cta">{{ promo1_cta }}</span>
+                  </div>
+                </a>
+                <a class="main-nav__mega-promo" href="{{ routes.collections_url }}/nursery">
+                  <img src="{{ 'campaign-nursery.jpg' | asset_url }}" alt="Build the nursery" loading="lazy" width="320" height="400">
+                  <div class="main-nav__mega-scrim">
+                    <span class="main-nav__mega-eyebrow">A space to grow</span>
+                    <strong class="main-nav__mega-ptitle">Build the nursery</strong>
+                    <span class="main-nav__mega-pdesc">Thoughtful pieces for little beginnings.</span>
+                    <span class="main-nav__mega-cta">Explore nursery</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          {% endunless %}
+        </li>
+      {% endfor %}
+    </ul></nav>
+  {% when 'mobile-root' %}
+    {% assign labels = 'Sale|Car Seats|Strollers|Gear|Feeding|Bath & Potty|Toys|Clothing|Shoes' | split: '|' %}
+    {% assign handles = 'sale|car-seats|strollers|gear|feeding|bath-potty|toys|clothing|shoes' | split: '|' %}
+    <p class="mobile-nav__heading">Shop</p><ul class="mobile-nav">
+      {% for label in labels %}{% assign handle = handles[forloop.index0] %}<li>{% if label == 'Sale' %}<a class="mobile-nav__sale" href="{{ routes.collections_url }}/{{ handle }}">{{ label }}</a>{% else %}<button class="mobile-nav__drill" type="button" data-submenu-open="ReferenceSubmenu-{{ section_id }}-{{ forloop.index }}" aria-controls="ReferenceSubmenu-{{ section_id }}-{{ forloop.index }}" aria-expanded="false">{{ label }}{% render 'icon', name: 'arrow' %}</button>{% endif %}</li>{% endfor %}
+    </ul>
+    <p class="mobile-nav__heading">Explore</p><ul class="mobile-nav mobile-nav--utility"><li><a href="{{ routes.root_url }}">Home</a></li><li><a href="{{ routes.all_products_collection_url }}">Catalog</a></li><li><a href="/blogs/news">Blog</a></li><li><a href="/pages/about-us">About us</a></li><li><a href="/pages/brand-list">Brand List</a></li><li><a href="#rewards" onclick="event.preventDefault();document.getElementById('ButtercupRewardsModal').hidden=false">Rewards</a></li><li><a href="/apps/giftregistry">Baby Registry</a></li><li><a href="{{ routes.collections_url }}/uppababy">UPPAbaby Select Your Style</a></li></ul>
+  {% when 'mobile-submenus' %}
+    {% assign parents = 'Car Seats|Strollers|Gear|Feeding|Bath & Potty|Toys|Clothing|Shoes' | split: '|' %}
+    {% assign positions = '2,3,4,5,6,7,8,9' | split: ',' %}
+    {% for parent in parents %}
+      {% case parent %}
+        {% when 'Car Seats' %}{% assign children = 'Infant Car Seats|Convertible Car Seats|Booster Seats|Car Seat Accessories|Car Seat Sales' | split: '|' %}
+        {% when 'Strollers' %}{% assign children = 'Full-Size Strollers|Compact Strollers|Travel Systems|Double Strollers|Stroller-Wagon|Jogging Strollers|Bicycle Trailers|Stroller Accessories|Stroller Sale' | split: '|' %}
+        {% when 'Gear' %}{% assign children = 'Diaper Bag|Baby Carriers & Slings|Swings & Bouncers|Playards & Travel Cribs|Activity Centers & Jumpers|Walkers & Activity Tablets|Monitors|Safety & Child Proofing|Travel Accessories' | split: '|' %}
+        {% when 'Feeding' %}{% assign children = 'Bottle Feeding|Breastfeeding|Food Prep & Storage|Pacifiers & Accessories|Teethers & Accessories|High Chairs|Booster Seats|Sippy & Training Cups|Bibs & Burp Cloths|Kitchen Cleaning|Dishes & Utensils|Kid Backpacks & Lunch Bags|Mealtime Play & Placemats' | split: '|' %}
+        {% when 'Bath & Potty' %}{% assign children = 'Bath Tubs|Bath Safety & Organization|Bath Toys|Wash Cloths & Hooded Towels|Potty Training|Step Stools|Cleaning Products|Grooming & Hygiene|Skin & Hair Care|First Aid' | split: '|' %}
+        {% when 'Toys' %}{% assign children = 'Infant Toys (0-12M)|Toddler Toys (1-3)|Bath Toys|Dolls & Doll Houses|Stuffed Animals|Building and Stacking Toys|Musical Instrument|Scooters, Bikes, & Ride-On|Puzzles & Games|Learning & S.T.E.M|Books & Music|Arts & Crafts|Pretend Play|Tables & Chairs|Toy Storage|Outdoor Play' | split: '|' %}
+        {% when 'Clothing' %}{% assign children = 'Onesies|Pajamas|Sleepers|Tops|Bottoms|Rompers|Dresses|Bloomers|Outerwear|Swimwear|Hats|Mitts|Booties|Cloth Diaper & Accessories' | split: '|' %}
+        {% when 'Shoes' %}{% assign children = 'Boy Shoes|Girl Shoes' | split: '|' %}
+      {% endcase %}
+      <div id="ReferenceSubmenu-{{ section_id }}-{{ positions[forloop.index0] }}" data-submenu hidden><button class="mobile-nav__back" type="button" data-submenu-back>&larr; Back to shop</button><h2>{{ parent }}</h2><ul class="mobile-nav"><li><a href="{{ routes.collections_url }}/{{ parent | handle }}"><strong>View All {{ parent }}</strong></a></li>{% for child in children %}<li><a href="{{ routes.collections_url }}/{{ child | handle }}">{{ child }}</a></li>{% endfor %}</ul></div>
+    {% endfor %}
+{% endcase %}

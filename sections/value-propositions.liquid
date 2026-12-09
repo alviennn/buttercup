@@ -1,0 +1,9 @@
+<section class="section section--surface trust-section">
+  <div class="page-width">
+    <div class="section-header"><div class="section-header__copy"><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2>{{ section.settings.heading }}</h2></div></div>
+    <div class="benefit-grid">{% for block in section.blocks %}<div class="benefit" {{ block.shopify_attributes }}><h3>{{ block.settings.heading }}</h3><p>{{ block.settings.text }}</p></div>{% endfor %}</div>
+  </div>
+</section>
+{% schema %}
+{"name":"Value propositions","max_blocks":4,"settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Here for your family"},{"type":"text","id":"heading","label":"Heading","default":"Why shop Buttercup"}],"blocks":[{"type":"benefit","name":"Benefit","settings":[{"type":"select","id":"icon","label":"Icon","default":"heart","options":[{"value":"heart","label":"Heart"},{"value":"check","label":"Check"},{"value":"truck","label":"Truck"},{"value":"store","label":"Store"}]},{"type":"text","id":"heading","label":"Heading","default":"Thoughtfully curated"},{"type":"textarea","id":"text","label":"Description","default":"A considered selection of products we would choose for our own families."}]}],"presets":[{"name":"Value propositions","blocks":[{"type":"benefit","settings":{"icon":"heart","heading":"Thoughtfully curated"}},{"type":"benefit","settings":{"icon":"check","heading":"Trusted brands","text":"Quality gear from names parents know and rely on."}},{"type":"benefit","settings":{"icon":"truck","heading":"Helpful delivery","text":"Flexible options that make bringing home the essentials simpler."}},{"type":"benefit","settings":{"icon":"store","heading":"Local expertise","text":"Real support from a family-focused store in Pasadena."}}]}]}
+{% endschema %}

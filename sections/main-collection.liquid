@@ -1,0 +1,29 @@
+<section>
+  <header class="page-width collection-header">{% render 'breadcrumbs' %}<p class="eyebrow">Collection</p><h1>{{ collection.title }}</h1>{% if collection.description != blank %}<div class="collection-header__description rte">{{ collection.description }}</div>{% endif %}</header>
+  {% if section.settings.category_pills_menu != blank %}
+    <nav class="page-width collection-pills" aria-label="Subcategories">
+      {% for link in section.settings.category_pills_menu.links %}
+        <a class="collection-pill{% if link.active %} is-active{% endif %}" href="{{ link.url }}">{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+  <div class="page-width collection-layout">
+    <aside class="facets" aria-label="Product filters"><h2 class="visually-hidden">Filter products</h2>{% render 'facets', results: collection, section: section %}</aside>
+    <div>
+      <div class="collection-toolbar">
+        <p>{{ collection.products_count }} {% if collection.products_count == 1 %}product{% else %}products{% endif %}</p>
+        <div class="collection-toolbar__actions">
+          <facet-drawer class="facet-mobile"><button class="button button--secondary" type="button" data-facet-open>Filter</button><div class="facet-mobile__panel"><div class="facet-mobile__content"><div class="facet-mobile__header"><strong>Filters</strong><button class="icon-button" type="button" data-facet-close aria-label="Close filters">{% render 'icon', name: 'close' %}</button></div>{% render 'facets', results: collection, section: section %}</div></div></facet-drawer>
+          <form><label class="visually-hidden" for="SortBy">Sort by</label><select class="sort-select" id="SortBy" name="sort_by" onchange="this.form.submit()">{% assign sort_by = collection.sort_by | default: collection.default_sort_by %}{% for option in collection.sort_options %}<option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}</select>{% for filter in collection.filters %}{% for value in filter.active_values %}<input type="hidden" name="{{ value.param_name }}" value="{{ value.value }}">{% endfor %}{% endfor %}</form>
+        </div>
+      </div>
+      {% paginate collection.products by section.settings.products_per_page %}
+        {% if collection.products.size > 0 %}<div class="product-grid">{% for product in collection.products %}{% render 'card-product', product: product %}{% endfor %}</div>{% else %}<div class="empty-state"><h2>No products found</h2><p>Try removing a filter or explore another collection.</p><a class="button" href="{{ routes.all_products_collection_url }}">Shop all products</a></div>{% endif %}
+        {% if paginate.pages > 1 %}<nav class="pagination" aria-label="Pagination">{{ paginate | default_pagination }}</nav>{% endif %}
+      {% endpaginate %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Main collection","settings":[{"type":"range","id":"products_per_page","label":"Products per page","min":8,"max":32,"step":4,"default":16},{"type":"link_list","id":"category_pills_menu","label":"Subcategory pills menu","info":"Optional Shopify link list displayed as subcategory pills below the collection header."}]}
+{% endschema %}

@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": {
+      "type": "page-find-registry",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

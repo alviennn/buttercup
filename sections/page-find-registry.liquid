@@ -1,0 +1,30 @@
+<section class="section page-width buttercup-subpage">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a> / <a href="/apps/giftregistry">Baby Registry</a> / <span>Find a Registry</span>
+  </nav>
+  <div class="registry-find-hero">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1>{{ section.settings.heading }}</h1>
+    <p class="subpage-hero__desc">{{ section.settings.subtitle }}</p>
+    <form class="registry-find-form" action="/apps/giftregistry" method="get">
+      <input type="text" name="fname" placeholder="First name" aria-label="Registrant first name">
+      <input type="text" name="lname" placeholder="Last name" aria-label="Registrant last name">
+      <button class="button" type="submit">Find Registry &rarr;</button>
+    </form>
+    <p class="registry-find-note">
+      Creating or managing your own registry?
+      <a href="/apps/giftregistry">Continue in Gift Registry &rarr;</a>
+    </p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Find a Registry",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Buttercup Baby Registry" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find a Registry" },
+    { "type": "textarea", "id": "subtitle", "label": "Subtitle", "default": "Search by registrant name to celebrate with family and friends." }
+  ]
+}
+{% endschema %}

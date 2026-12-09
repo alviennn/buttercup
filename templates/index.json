@@ -1,0 +1,351 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "blocks": {
+        "m1": {
+          "type": "mini_promo",
+          "settings": {
+            "eyebrow": "Out & about",
+            "heading": "Ready, set, stroll.",
+            "button_label": "Shop strollers",
+            "button_link": "/collections/strollers",
+            "fallback_image": "stroller"
+          }
+        },
+        "m2": {
+          "type": "mini_promo",
+          "settings": {
+            "eyebrow": "Everyday comfort",
+            "heading": "Soft layers, happy days.",
+            "button_label": "Shop clothing",
+            "button_link": "/collections/clothing",
+            "fallback_image": "apparel"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2"
+      ],
+      "settings": {
+        "eyebrow": "Buttercup Baby Co.",
+        "heading": "Safe, thoughtful gear for every milestone.",
+        "text": "<p>Authorized Pasadena retailer for UPPAbaby, Nuna &amp; Cybex—backed by hands-on demos and local car seat guidance.</p>",
+        "button_label": "Explore Best Sellers",
+        "secondary_label": "Explore categories",
+        "button_link": "#best-sellers",
+        "secondary_link": "#categories",
+        "show_registry_strip": true,
+        "registry_heading": "Little wishes, lovingly chosen.",
+        "registry_text": "A baby registry made with care, built for you.",
+        "registry_button_label": "Start a registry",
+        "registry_button_link": "/apps/giftregistry"
+      }
+    },
+    "categories": {
+      "type": "category-grid",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "title": "Strollers"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "title": "Car Seats"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Nursery"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "title": "Feeding"
+          }
+        },
+        "c5": {
+          "type": "category",
+          "settings": {
+            "title": "Baby Gear"
+          }
+        },
+        "c6": {
+          "type": "category",
+          "settings": {
+            "title": "Toys & Play"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by category",
+        "text": ""
+      }
+    },
+    "best": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Best sellers",
+        "products_to_show": 4,
+        "surface": true
+      }
+    },
+    "promo": {
+      "type": "promo-grid",
+      "blocks": {
+        "p1": {
+          "type": "promotion",
+          "settings": {
+            "eyebrow": "Strollers and travel",
+            "heading": "Gear for getting around",
+            "button_label": "Shop travel gear"
+          }
+        },
+        "p2": {
+          "type": "promotion",
+          "settings": {
+            "eyebrow": "Furniture and sleep",
+            "heading": "Build the nursery",
+            "button_label": "Shop nursery"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2"
+      ],
+      "settings": {}
+    },
+    "brands": {
+      "type": "brand-marquee",
+      "blocks": {
+        "b1": {
+          "type": "brand",
+          "settings": {
+            "name": "UPPAbaby"
+          }
+        },
+        "b2": {
+          "type": "brand",
+          "settings": {
+            "name": "Nuna"
+          }
+        },
+        "b3": {
+          "type": "brand",
+          "settings": {
+            "name": "Veer"
+          }
+        },
+        "b4": {
+          "type": "brand",
+          "settings": {
+            "name": "Doona"
+          }
+        },
+        "b5": {
+          "type": "brand",
+          "settings": {
+            "name": "Maxi-Cosi"
+          }
+        },
+        "b6": {
+          "type": "brand",
+          "settings": {
+            "name": "BABYZEN"
+          }
+        },
+        "b7": {
+          "type": "brand",
+          "settings": {
+            "name": "Stokke"
+          }
+        },
+        "b8": {
+          "type": "brand",
+          "settings": {
+            "name": "BOB Gear"
+          }
+        },
+        "b9": {
+          "type": "brand",
+          "settings": {
+            "name": "Bugaboo"
+          }
+        },
+        "b10": {
+          "type": "brand",
+          "settings": {
+            "name": "Cybex"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Brands",
+        "link_label": "View all brands"
+      }
+    },
+    "benefits": {
+      "type": "value-propositions",
+      "blocks": {
+        "v1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "heading": "Curated selection",
+            "text": "A focused range of baby gear, furniture, clothing, and toys."
+          }
+        },
+        "v2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "check",
+            "heading": "Established brands",
+            "text": "Products from brands including UPPAbaby, Nuna, Stokke, and Oeuf."
+          }
+        },
+        "v3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "heading": "Product guidance",
+            "text": "Speak with our team before deciding on a stroller, car seat, or nursery setup."
+          }
+        },
+        "v4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "store",
+            "heading": "Pasadena store",
+            "text": "See products in person and get help from our local team."
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shopping at Buttercup"
+      }
+    },
+    "store": {
+      "type": "store-feature",
+      "settings": {
+        "eyebrow": "Pasadena, CA",
+        "heading": "See it in person.",
+        "text": "<p>Visit our Pasadena showroom at 300 E. Colorado Blvd for product demos and practical advice from our team.</p>",
+        "button_label": "Visit our store",
+        "secondary_label": "Our story",
+        "button_link": "#store-contact"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Email updates",
+        "heading": "New products and store news.",
+        "text": "Occasional updates about new arrivals, events, and promotions.",
+        "button_label": "Join our list"
+      }
+    },
+    "banner_uppababy": {
+      "type": "campaign-banner",
+      "settings": {
+        "layout": "full",
+        "eyebrow": "UPPAbaby Spotlight",
+        "heading": "Effortless Strolling. Built to Grow.",
+        "text": "All-weather comfort, one-step fold, and room for up to three—test drive in our Pasadena showroom.",
+        "button_label": "Find Your Stroller",
+        "button_link": "/collections/strollers",
+        "fallback_asset": "campaign-uppababy.jpg"
+      }
+    },
+    "banner_nuna": {
+      "type": "campaign-banner",
+      "settings": {
+        "layout": "full",
+        "eyebrow": "Nuna Travel Systems",
+        "heading": "Seamless Travel. Flame-Retardant Free.",
+        "text": "GREENGUARD Gold certified PIPA Aire RX & TRIV next—lightweight protection from car to sidewalk.",
+        "button_label": "Explore Nuna Gear",
+        "button_link": "/collections/car-seats",
+        "fallback_asset": "campaign-nuna.jpg"
+      }
+    },
+    "banner_dual": {
+      "type": "campaign-banner",
+      "blocks": {
+        "d1": {
+          "type": "banner",
+          "settings": {
+            "eyebrow": "The Nursery Edit",
+            "heading": "Non-Toxic Nursery Built to Grow.",
+            "button_label": "Shop Safe Nursery",
+            "button_link": "/collections/nursery",
+            "fallback_asset": "campaign-nursery.jpg"
+          }
+        },
+        "d2": {
+          "type": "banner",
+          "settings": {
+            "eyebrow": "Car Seat Safety",
+            "heading": "Effortless 360° Loading. Uncompromising Safety.",
+            "button_label": "Shop Certified Car Seats",
+            "button_link": "/collections/car-seats",
+            "fallback_asset": "campaign-carseat.jpg"
+          }
+        }
+      },
+      "block_order": ["d1", "d2"],
+      "settings": {
+        "layout": "dual"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "categories",
+    "banner_uppababy",
+    "best",
+    "banner_nuna",
+    "promo",
+    "brands",
+    "banner_dual",
+    "benefits",
+    "store",
+    "newsletter"
+  ]
+}

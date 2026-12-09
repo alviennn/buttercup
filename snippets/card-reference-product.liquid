@@ -1,0 +1,22 @@
+{% comment %}Visual sample only, never submitted to cart. Selecting a collection replaces these cards.{% endcomment %}
+{% assign names = 'Vista V3 Stroller|PIPA Aire RX Infant Car Seat|Classic Convertible Crib|Wooden Ride-On Toy' | split: '|' %}
+{% assign vendors = 'UPPAbaby,Nuna,Oeuf,PlanToys' | split: ',' %}
+{% assign photos = 'stroller,hero,crib,toys' | split: ',' %}
+{% assign prices = '$999.99,$550.00,$895.00,$129.00' | split: ',' %}
+{% assign badges = 'Best seller,New,Sale' | split: ',' %}
+{% assign title = names[index] %}
+{% capture destination %}{{ routes.search_url }}?type=product&q={{ title | url_encode }}{% endcapture %}
+<article class="product-card" data-reference-sample>
+  <div class="product-card__visual">
+    <a class="product-card__media" href="{{ destination }}" aria-label="Search for {{ title | escape }}">
+      {% if index < 3 %}<span class="badge{% if index == 1 %} badge--new{% elsif index == 2 %} badge--sale{% endif %}">{{ badges[index] }}</span>{% endif %}
+      {% render 'reference-image', name: photos[index], alt: title, class: 'product-card__image' %}
+    </a>
+    <favorite-toggle data-product-id="reference-{{ index }}"><button class="favorite" type="button" aria-label="Save {{ title | escape }} to favorites" aria-pressed="false">{% render 'icon', name: 'heart' %}</button></favorite-toggle>
+  </div>
+  <div class="product-card__content">
+    <p class="eyebrow product-card__vendor">{{ vendors[index] }}</p>
+    <h3 class="product-card__title"><a href="{{ destination }}">{{ title }}</a></h3>
+    <div class="price{% if index == 2 %} price--sale{% endif %}"><span>{{ prices[index] }}</span>{% if index == 2 %}<s>$995.00</s>{% endif %}</div>
+  </div>
+</article>

@@ -1,0 +1,60 @@
+<section class="hero page-width">
+  <div class="hero-bento{% if section.blocks.size > 0 %} hero-bento--has-promos{% endif %}">
+    {% if section.blocks.size > 0 %}
+      <div class="hero-bento__promos">
+        {% for block in section.blocks %}
+          {% if block.type == 'mini_promo' %}
+            <article class="hero-mini-promo" {{ block.shopify_attributes }}>
+              {% if block.settings.image != blank %}
+                {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'eager', class: 'hero-mini-promo__img', alt: block.settings.heading }}
+              {% else %}
+                {% render 'reference-image', name: block.settings.fallback_image | default: 'stroller', alt: block.settings.heading, width: 600, loading: 'eager' %}
+              {% endif %}
+              <div class="hero-mini-promo__overlay">
+                {% if block.settings.eyebrow != blank %}<p class="eyebrow">{{ block.settings.eyebrow }}</p>{% endif %}
+                <h2>{{ block.settings.heading }}</h2>
+                {% if block.settings.button_label != blank %}
+                  <a class="button button--secondary" href="{{ block.settings.button_link | default: '#' }}">{{ block.settings.button_label }} {% render 'icon', name: 'arrow' %}</a>
+                {% endif %}
+              </div>
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="hero-bento__main">
+      <div class="hero__inner">
+        <div class="hero__content">
+          {% if section.settings.eyebrow != blank %}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{% endif %}
+          <h1>{{ section.settings.heading }}</h1>
+          {% if section.settings.text != blank %}<div class="hero__text">{{ section.settings.text }}</div>{% endif %}
+          <div class="hero__actions">
+            {% if section.settings.button_label != blank %}<a class="button" href="{{ section.settings.button_link }}">{{ section.settings.button_label }} {% render 'icon', name: 'arrow' %}</a>{% endif %}
+            {% if section.settings.secondary_label != blank %}<a class="button button--secondary" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label }}</a>{% endif %}
+          </div>
+        </div>
+        <div class="hero__media">
+          {% if section.settings.image != blank %}
+            <picture>{% if section.settings.mobile_image != blank %}<source media="(max-width: 749px)" srcset="{{ section.settings.mobile_image | image_url: width: 900 }}">{% endif %}{{ section.settings.image | image_url: width: 1800 | image_tag: loading: 'eager', widths: '720, 1000, 1400, 1800', sizes: '(min-width: 750px) 54vw, 100vw' }}</picture>
+          {% else %}{% render 'reference-image', name: 'hero', alt: 'Mother spending a quiet moment with her baby', width: 1500, loading: 'eager' %}{% endif %}
+        </div>
+      </div>
+
+      {% if section.settings.show_registry_strip %}
+        <div class="hero-registry-strip">
+          <div class="hero-registry-strip__copy">
+            <h2>{{ section.settings.registry_heading }}</h2>
+            {% if section.settings.registry_text != blank %}<p>{{ section.settings.registry_text }}</p>{% endif %}
+          </div>
+          {% if section.settings.registry_button_label != blank %}
+            <a class="button" href="{{ section.settings.registry_button_link | default: '/pages/gift-registry' }}">{{ section.settings.registry_button_label }} {% render 'icon', name: 'arrow' %}</a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{"name":"Hero banner","tag":"section","max_blocks":2,"settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Made for everyday wonder"},{"type":"inline_richtext","id":"heading","label":"Heading","default":"Ready for all the little adventures."},{"type":"richtext","id":"text","label":"Text","default":"<p>Discover trusted gear and thoughtful essentials, selected to make family life feel beautifully simple.</p>"},{"type":"text","id":"button_label","label":"Primary button label","default":"Shop new arrivals"},{"type":"url","id":"button_link","label":"Primary button link"},{"type":"text","id":"secondary_label","label":"Secondary button label","default":"Visit our store"},{"type":"url","id":"secondary_link","label":"Secondary button link"},{"type":"image_picker","id":"image","label":"Desktop image"},{"type":"image_picker","id":"mobile_image","label":"Mobile image"},{"type":"header","content":"Baby Registry Strip"},{"type":"checkbox","id":"show_registry_strip","label":"Show Baby Registry strip","default":true},{"type":"text","id":"registry_heading","label":"Registry heading","default":"Little wishes, lovingly chosen."},{"type":"text","id":"registry_text","label":"Registry subtext","default":"A baby registry made with care, built for you."},{"type":"text","id":"registry_button_label","label":"Registry button label","default":"Start a registry"},{"type":"url","id":"registry_button_link","label":"Registry button link"}],"blocks":[{"type":"mini_promo","name":"Mini promo card","settings":[{"type":"text","id":"eyebrow","label":"Eyebrow","default":"Out & about"},{"type":"text","id":"heading","label":"Heading","default":"Ready, set, stroll."},{"type":"text","id":"button_label","label":"Button label","default":"Shop strollers"},{"type":"url","id":"button_link","label":"Button link"},{"type":"image_picker","id":"image","label":"Image"},{"type":"text","id":"fallback_image","label":"Fallback reference image","default":"stroller"}]}],"presets":[{"name":"Hero banner"}]}
+{% endschema %}

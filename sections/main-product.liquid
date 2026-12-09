@@ -1,0 +1,162 @@
+{% liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign rating_value = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value
+%}
+
+<section class="product-main">
+  <div class="page-width">
+    {% render 'breadcrumbs' %}
+    {% liquid
+      assign return_collection = collection
+      if return_collection == blank and product.collections.first != blank
+        assign return_collection = product.collections.first
+      endif
+    %}
+    {% if return_collection != blank %}
+      <div class="product-back-top">
+        <a class="product-back-link-inline" href="{{ return_collection.url }}">&larr; Back to {{ return_collection.title }}</a>
+      </div>
+    {% endif %}
+
+    <div class="product-layout">
+      <product-gallery class="product-gallery">
+        <div class="product-gallery__thumbs" aria-label="Product media thumbnails">
+          {% for media in product.media %}
+            <button class="product-gallery__thumb" type="button" data-gallery-thumb data-media-target="Media-{{ section.id }}-{{ media.id }}" aria-label="View media {{ forloop.index }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"{% if forloop.first %} aria-current="true"{% endif %}>
+              {% if media.preview_image %}{{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', widths: '90, 180', alt: media.alt }}{% endif %}
+            </button>
+          {% endfor %}
+        </div>
+        <div class="product-gallery__featured" data-featured-media>
+          {% if product.media.size > 0 %}
+            {% for media in product.media %}
+              <div id="Media-{{ section.id }}-{{ media.id }}" class="product-gallery__panel" data-media-panel data-media-id="{{ media.id }}"{% unless forloop.first %} hidden{% endunless %}>
+                {% case media.media_type %}
+                  {% when 'image' %}{{ media | image_url: width: 1600 | image_tag: loading: 'eager', widths: '500, 800, 1100, 1400, 1600', sizes: '(min-width: 990px) 55vw, 100vw' }}
+                  {% when 'external_video' %}{{ media | external_video_tag }}
+                  {% when 'video' %}{{ media | media_tag: controls: true, preload: 'metadata' }}
+                  {% when 'model' %}{{ media | media_tag: toggleable: true }}
+                {% endcase %}
+              </div>
+            {% endfor %}
+          {% else %}
+            {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {% endif %}
+        </div>
+      </product-gallery>
+
+      <div class="product-info">
+        {% if product.vendor != blank %}<p class="eyebrow">{{ product.vendor }}</p>{% endif %}
+        <h1>{{ product.title }}</h1>
+
+        {% if rating_value != blank %}
+          <div class="product-rating" aria-label="Rated {{ rating_value.rating }} out of {{ rating_value.scale_max }}">
+            <span aria-hidden="true">★</span>
+            <span>{{ rating_value.rating }} / {{ rating_value.scale_max }}</span>
+            {% if rating_count != blank %}<a href="#ProductReviews-{{ section.id }}">({{ rating_count }})</a>{% endif %}
+          </div>
+        {% endif %}
+
+        <product-form data-currency="{{ cart.currency.iso_code }}">
+          {% unless product.has_only_default_variant %}<p class="product-style" data-selected-style>{{ current_variant.title }}</p>{% endunless %}
+          <div class="price product-info__price">
+            <span class="price__current" data-product-price>{{ current_variant.price | money }}</span>
+            <s class="price__compare" data-compare-price{% unless current_variant.compare_at_price > current_variant.price %} hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s>
+          </div>
+          <p class="product-availability{% unless current_variant.available %} is-unavailable{% endunless %}" data-product-availability role="status">{% if current_variant.available %}Available{% else %}Sold out{% endif %}</p>
+
+          {% form 'product', product %}
+            <input type="hidden" name="id" value="{{ current_variant.id }}">
+            {% unless product.has_only_default_variant %}
+              {% for option in product.options_with_values %}
+                <div class="product-option">
+                  <label for="Option-{{ section.id }}-{{ forloop.index0 }}">{{ option.name }}: <strong data-option-current="{{ forloop.index0 }}">{{ option.selected_value }}</strong></label>
+                  <select class="visually-hidden" id="Option-{{ section.id }}-{{ forloop.index0 }}" data-option-select data-option-index="{{ forloop.index0 }}">
+                    {% for value in option.values %}<option value="{{ value | escape }}"{% if option.selected_value == value %} selected{% endif %}>{{ value }}</option>{% endfor %}
+                  </select>
+                  <div class="product-option__values">
+                    {% for value in option.values %}<button type="button" data-option-value="{{ value | escape }}" data-option-index="{{ forloop.parentloop.index0 }}" aria-pressed="{% if option.selected_value == value %}true{% else %}false{% endif %}"{% if option.selected_value == value %} class="is-selected"{% endif %}>{{ value }}</button>{% endfor %}
+                  </div>
+                </div>
+              {% endfor %}
+            {% endunless %}
+
+            <div class="purchase-row{% unless section.settings.show_quantity %} purchase-row--no-quantity{% endunless %}">
+            {% if section.settings.show_quantity %}
+              <div class="quantity-field">
+                <label for="Quantity-{{ section.id }}">Quantity</label>
+                <div class="quantity" data-quantity-selector>
+                  <button type="button" data-quantity-change="decrease" aria-label="Decrease quantity">−</button>
+                  <input id="Quantity-{{ section.id }}" type="number" name="quantity" value="{{ current_variant.quantity_rule.min | default: 1 }}" min="{{ current_variant.quantity_rule.min | default: 1 }}" step="{{ current_variant.quantity_rule.increment | default: 1 }}"{% if current_variant.quantity_rule.max != blank %} max="{{ current_variant.quantity_rule.max }}"{% endif %} inputmode="numeric">
+                  <button type="button" data-quantity-change="increase" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+            {% endif %}
+
+            <button class="button product-form__submit" type="submit" name="add"{% unless current_variant.available %} disabled{% endunless %}>{% if current_variant.available %}Add to Bag{% else %}Sold out{% endif %}</button>
+            </div>
+            {% if section.settings.show_dynamic_checkout %}{{ form | payment_button }}{% endif %}
+          {% endform %}
+          <p data-cart-status role="status" aria-live="polite"></p>
+          <script type="application/json" data-quantity-rules>{ {% for variant in product.variants %}"{{ variant.id }}": {{ variant.quantity_rule | json }}{% unless forloop.last %},{% endunless %}{% endfor %} }</script>
+          <script type="application/json" data-variants>{{ product.variants | json }}</script>
+        </product-form>
+
+        <div class="product-perks"><span>{% render 'icon', name: 'check' %} Authorized Retailer · Full Warranty · Free shipping $75+</span><span>{% render 'icon', name: 'store' %} Hands-on fit checks &amp; in-store support in Pasadena</span></div>
+      </div>
+    </div>
+
+    <div class="product-detail-sections">
+      {% if product.description != blank %}
+        <details class="product-accordion" open>
+          <summary><span>Product details</span>{% render 'icon', name: 'chevron' %}</summary>
+          <div class="product-accordion__content rte">{{ product.description }}</div>
+        </details>
+      {% endif %}
+
+      {% for block in section.blocks %}
+        {% if block.type == 'collapsible_row' and block.settings.content != blank %}
+          <details class="product-accordion" {{ block.shopify_attributes }}>
+            <summary><span>{{ block.settings.heading }}</span>{% render 'icon', name: 'chevron' %}</summary>
+            <div class="product-accordion__content rte">{{ block.settings.content }}</div>
+          </details>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <section id="ProductReviews-{{ section.id }}" class="product-reviews" aria-labelledby="ProductReviewsHeading-{{ section.id }}">
+      <h2 id="ProductReviewsHeading-{{ section.id }}">Reviews</h2>
+      {% assign has_review_app = false %}
+      {% for block in section.blocks %}
+        {% if block.type == '@app' %}
+          {% assign has_review_app = true %}
+          <div class="product-reviews__app" {{ block.shopify_attributes }}>{% render block %}</div>
+        {% endif %}
+      {% endfor %}
+      {% if has_review_app == false and request.design_mode %}<p class="product-reviews__placeholder">Add the existing review provider as an app block here.</p>{% endif %}
+    </section>
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main product",
+  "settings": [
+    { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout button", "default": false }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    {
+      "type": "collapsible_row",
+      "name": "Product information row",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Tech specs" },
+        { "type": "richtext", "id": "content", "label": "Content", "info": "Connect an existing product metafield as a dynamic source where available." }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{% liquid
+  assign icon_name = name | default: 'arrow'
+%}
+<svg class="icon icon-{{ icon_name }}" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  {% case icon_name %}
+    {% when 'menu' %}<path d="M4 7h16M4 12h16M4 17h16"/>
+    {% when 'close' %}<path d="m6 6 12 12M18 6 6 18"/>
+    {% when 'search' %}<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>
+    {% when 'account' %}<circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/>
+    {% when 'cart' %}<path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>
+    {% when 'chevron' %}<path d="m9 6 6 6-6 6"/>
+    {% when 'check' %}<path d="m5 12 4 4L19 6"/>
+    {% when 'truck' %}<path d="M3 5h11v11H3zM14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>
+    {% when 'heart' %}<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/>
+    {% when 'tag' %}<path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/><circle cx="7" cy="7" r="1"/>
+    {% when 'store' %}<path d="M4 10v10h16V10M3 10l2-6h14l2 6"/><path d="M8 20v-6h4v6M3 10a3 3 0 0 0 5 2 3 3 0 0 0 4 0 3 3 0 0 0 4 0 3 3 0 0 0 5-2"/>
+    {% else %}<path d="M5 12h14M13 6l6 6-6 6"/>
+  {% endcase %}
+</svg>

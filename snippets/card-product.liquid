@@ -1,0 +1,21 @@
+<article class="product-card">
+  <div class="product-card__visual">
+  <a class="product-card__media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    {% render 'badge', product: product %}
+    {% if product.featured_media %}
+      {{ product.featured_media | image_url: width: 720 | image_tag: loading: 'lazy', widths: '240, 360, 480, 720', sizes: '(min-width: 990px) 25vw, 50vw', class: 'product-card__image' }}
+      {% if product.media[1] != blank %}{{ product.media[1] | image_url: width: 720 | image_tag: loading: 'lazy', widths: '360, 480, 720', sizes: '(min-width: 990px) 25vw, 50vw', class: 'product-card__image product-card__image--secondary' }}{% endif %}
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg product-card__image' }}
+    {% endif %}
+  </a>
+  <favorite-toggle data-product-id="{{ product.id }}">
+    <button class="favorite" type="button" aria-label="Save {{ product.title | escape }} to favorites" aria-pressed="false">{% render 'icon', name: 'heart' %}</button>
+  </favorite-toggle>
+  </div>
+  <div class="product-card__content">
+    {% if show_vendor != false and product.vendor != blank %}<p class="eyebrow product-card__vendor">{{ product.vendor }}</p>{% endif %}
+    <h3 class="product-card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {% render 'price', product: product %}
+  </div>
+</article>
